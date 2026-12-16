@@ -1,5 +1,6 @@
 {
     "version": "0.0.2",
     "name": "Lugo-BasePlugin",
-    "command": "lbp" 
+    "command": "lbp",
+    "description": "Example Lugo plugin that simulates a backup of a directory."
 }
