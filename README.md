@@ -67,7 +67,7 @@ Commands = {
 }
 ```
 
-`lugo lbp version extra` calls `Commands.version` with `args = {"extra"}` (arguments after the subcommand). The function returns a numeric exit code (`0` = success); `nil` is treated as `0`. If the subcommand is missing or not in `Commands`, Lugo exits with an error suggesting `lugo lbp help`; there is no default command. (A legacy `Create(args)` function is only used if `Commands` is not defined.)
+`lugo lbp version extra` calls `Commands.version` with `args = {"extra"}` (arguments after the subcommand). The function returns a numeric exit code (`0` = success); `nil` is treated as `0`. If the subcommand is missing or not in `Commands`, Lugo exits with an error suggesting `lugo lbp help`; there is no default command.
 
 Host functions provided by Lugo:
 
