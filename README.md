@@ -47,21 +47,27 @@ lugo lbp data       # writes and reads /data/state.txt in the private data direc
 lugo lbp folder     # reads ~/.config/lugo-demo/demo.txt (demo folder declared in manifest)
 lugo lbp net        # runs "curl https://example.com" using manifest network + approved curl
 lugo lbp help       # lists the example commands
-lugo lbp /tmp/dir   # default simulated backup with INFO/DEBUG logs
 ```
 
 To try the `folder` example, create `~/.config/lugo-demo/demo.txt` with some text (the folder is read-only for the plugin).
 
 ## Plugin API
 
-The plugin entry point is `main.lua` at the repository root and must define:
+The plugin entry point is `main.lua` at the repository root. It must define a global `Commands` table mapping subcommand names to functions; Lugo calls the function matching the first argument directly:
 
 ```lua
-function Create(args)
-    -- args is a 1-indexed table of strings
-    return 0 -- numeric exit code (0 = success); nil is treated as 0
+local function version(args)
+    local info = LugoManifest()
+    LugoLog(LogLevels.INFO, info.name .. " " .. info.version)
+    return 0
 end
+
+Commands = {
+    version = version,
+}
 ```
+
+`lugo lbp version extra` calls `Commands.version` with `args = {"extra"}` (arguments after the subcommand). The function returns a numeric exit code (`0` = success); `nil` is treated as `0`. If the subcommand is missing or not in `Commands`, Lugo exits with an error suggesting `lugo lbp help`; there is no default command. (A legacy `Create(args)` function is only used if `Commands` is not defined.)
 
 Host functions provided by Lugo:
 
