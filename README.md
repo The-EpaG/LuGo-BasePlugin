@@ -2,6 +2,8 @@
 
 Lugo Base Plugin is a minimal, ready-to-use template for building Lua plugins compatible with the Lugo CLI. It also serves as a set of runnable examples for the host APIs and the permission model.
 
+Full documentation is available in the [Lugo wiki](https://github.com/The-EpaG/Lugo/wiki).
+
 ## Manifest
 
 `manifest.json` describes the plugin:
