@@ -76,6 +76,11 @@ Host functions provided by Lugo:
 - `LugoManifest()`: returns a copy of the plugin metadata read from the manifest (resolved by Lugo): `name`, `version`, `command`, `description`, `author`, and `folders` (array of `{ path = ..., mode = ... }`). Modifying the returned table does not change the manifest.
 - `LugoExec(command, argsTable)`: runs a command inside the sandbox and returns `exitCode, stdout, stderr`. Commands declared in the approved manifest run directly; other commands require user confirmation (`yes` / `no` / `always`). `os.execute`, `io.popen` and the `debug` library are not available.
 
+## Lint and CI
+
+- `./scripts/lint.sh`: validates `manifest.json` and checks `main.lua` syntax and the `Commands` table (requires `python3` and a Lua interpreter; CI installs `lua5.1`).
+- GitHub Actions (`.github/workflows/ci.yml`): runs `scripts/lint.sh` on push to `main` and on pull requests to `main`.
+
 ## Versioning and usage
 
 Releases are Git tags (semver). The tag version must match `version` in `manifest.json`.
