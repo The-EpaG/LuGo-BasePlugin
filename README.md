@@ -81,7 +81,7 @@ Host functions provided by Lugo:
 ## Lint and CI
 
 - `./scripts/lint.sh`: validates `manifest.json` and checks `main.lua` syntax and the `Commands` table (requires `python3` and a Lua interpreter; CI installs `lua5.1`).
-- GitHub Actions (`.github/workflows/ci.yml`): runs `scripts/lint.sh` on push to `main` and on pull requests to `main`. On push to `main`, after lint passes, the `tag` job reads `version` from `manifest.json`, creates the tag `v<version>` and pushes it; if the tag already exists the job fails (bump the manifest version before releasing).
+- GitHub Actions (`.github/workflows/ci.yml`): runs `scripts/lint.sh` on push to `main` and on pull requests to `main`. On push to `main`, after lint passes, the `tag` job reads `version` from `manifest.json`, creates and pushes the tag `v<version>`; only if that push succeeds it also force-updates the moving `stable` tag to the same commit. If `v<version>` already exists the job fails and `stable` is not touched (bump the manifest version before releasing).
 
 ## Versioning and usage
 
