@@ -1,6 +1,6 @@
 # Lugo-BasePlugin
 
-Lugo Base Plugin is a minimal, ready-to-use template for building Lua plugins compatible with the Lugo CLI.
+Lugo Base Plugin is a minimal, ready-to-use template for building Lua plugins compatible with the Lugo CLI. It also serves as a set of runnable examples for the host APIs and the permission model.
 
 ## Manifest
 
@@ -11,7 +11,15 @@ Lugo Base Plugin is a minimal, ready-to-use template for building Lua plugins co
     "version": "0.0.2",
     "name": "Lugo-BasePlugin",
     "command": "lbp",
-    "description": "Example Lugo plugin that simulates a backup of a directory."
+    "description": "Example Lugo plugin demonstrating logs, commands, folder permissions, network and host APIs.",
+    "author": "The-EpaG",
+    "permissions": {
+        "folders": [
+            { "path": "~/.config/lugo-demo", "mode": "read" }
+        ],
+        "commands": ["echo", "curl"],
+        "network": true
+    }
 }
 ```
 
@@ -19,20 +27,30 @@ Lugo Base Plugin is a minimal, ready-to-use template for building Lua plugins co
 - `version`: plugin version; must match the Git tag used for installation (semver, e.g. `v0.0.2` or `0.0.2`).
 - `command` (optional): command name that runs the plugin; defaults to `name`.
 - `description` (optional): shown by `lugo list`.
+- `author` (optional): shown by `lugo lbp author` and available through `LugoManifest()`.
 - `permissions` (optional): resources the plugin needs. They are shown and must be approved at install time (and re-approved if changed on upgrade):
+  - `folders`: host folders visible to the plugin (`read` or `read-write`). Absolute paths or `~`/`$HOME` prefixes. If a declared folder does not exist at runtime, it is skipped with a warning.
+  - `commands`: commands the plugin may run without asking at runtime.
+  - `network`: whether the plugin gets network access.
 
-```json
-"permissions": {
-    "folders": [
-        { "path": "/etc/alsa", "mode": "read" },
-        { "path": "~/.config/pulse", "mode": "read-write" }
-    ],
-    "commands": ["ffmpeg", "pactl"],
-    "network": false
-}
+The plugin always has its own private writable data directory mounted at `/data` (`LUGO_DATA=/data`, `HOME=/data`). Extra folders can be granted at launch with `lugo --read DIR` / `lugo --write DIR`; network with `--net`. The plugin source directory is mounted read-only, so a plugin cannot modify itself.
+
+## Example commands
+
+```sh
+lugo lbp version    # prints name/version from LugoManifest() (read from manifest.json)
+lugo lbp author     # prints author from LugoManifest()
+lugo lbp logs       # demonstrates DEBUG / INFO / ERROR logging
+lugo lbp exec       # runs pre-approved "echo" with LugoExec
+lugo lbp exec-ask   # asks approval at runtime for "uname" (not declared in manifest)
+lugo lbp data       # writes and reads /data/state.txt in the private data directory
+lugo lbp folder     # reads ~/.config/lugo-demo/demo.txt (demo folder declared in manifest)
+lugo lbp net        # runs "curl https://example.com" using manifest network + approved curl
+lugo lbp help       # lists the example commands
+lugo lbp /tmp/dir   # default simulated backup with INFO/DEBUG logs
 ```
 
-The plugin always has its own private writable data directory mounted at `/data` (`LUGO_DATA=/data`, `HOME=/data`). Additional folders can be granted at launch with `lugo --read DIR` or `lugo --write DIR`; network with `--net`.
+To try the `folder` example, create `~/.config/lugo-demo/demo.txt` with some text (the folder is read-only for the plugin).
 
 ## Plugin API
 
@@ -49,39 +67,30 @@ Host functions provided by Lugo:
 
 - `LugoLog(level, message)`: writes a log line. `ERROR` goes to stderr, `INFO` and `DEBUG` to stdout; `DEBUG` is only printed when Lugo is invoked with `--debug`.
 - `LogLevels`: table with `DEBUG`, `INFO`, `ERROR`.
+- `LugoManifest()`: returns a copy of the plugin metadata read from the manifest (resolved by Lugo): `name`, `version`, `command`, `description`, `author`, and `folders` (array of `{ path = ..., mode = ... }`). Modifying the returned table does not change the manifest.
 - `LugoExec(command, argsTable)`: runs a command inside the sandbox and returns `exitCode, stdout, stderr`. Commands declared in the approved manifest run directly; other commands require user confirmation (`yes` / `no` / `always`). `os.execute`, `io.popen` and the `debug` library are not available.
-
-Example:
-
-```lua
-function Create(args)
-    local code, out = LugoExec("echo", { "hello" })
-    LugoLog(LogLevels.INFO, "echo exited with " .. code .. ": " .. out)
-    return 0
-end
-```
 
 ## Versioning and usage
 
 Releases are Git tags (semver). The tag version must match `version` in `manifest.json`.
 
 ```sh
-# Install the latest stable tag
+# Install the latest stable tag (approve requested permissions)
 lugo install https://github.com/The-EpaG/Lugo-BasePlugin.git
 
 # Install a specific version
 lugo install https://github.com/The-EpaG/Lugo-BasePlugin.git --version 0.0.2
 
-# Create a new plugin from this template
+# Create a new plugin from this template (demo permissions are not copied)
 lugo new my-plugin
 
 # Run
-lugo lbp /path/to/dir
-lugo --debug lbp /path/to/dir
+lugo lbp version
+lugo --debug lbp logs
 
 # Local development install (symlink, changes apply immediately)
 lugo install --local /path/to/my-plugin
 
-# Remove (with confirmation, or --yes)
+# Remove (with confirmation, or --yes / --keep-data)
 lugo remove Lugo-BasePlugin
 ```
