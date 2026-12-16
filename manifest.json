@@ -2,5 +2,13 @@
     "version": "0.0.2",
     "name": "Lugo-BasePlugin",
     "command": "lbp",
-    "description": "Example Lugo plugin that simulates a backup of a directory."
+    "description": "Example Lugo plugin demonstrating logs, commands, folder permissions, network and host APIs.",
+    "author": "The-EpaG",
+    "permissions": {
+        "folders": [
+            { "path": "~/.config/lugo-demo", "mode": "read" }
+        ],
+        "commands": ["echo", "curl"],
+        "network": true
+    }
 }
