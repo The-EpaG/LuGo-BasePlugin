@@ -10,7 +10,7 @@ Full documentation is available in the [Lugo wiki](https://github.com/The-EpaG/L
 
 ```json
 {
-    "version": "0.0.2",
+    "version": "1.0.0",
     "name": "Lugo-BasePlugin",
     "command": "lbp",
     "description": "Example Lugo plugin demonstrating logs, commands, folder permissions, network and host APIs.",
@@ -26,7 +26,7 @@ Full documentation is available in the [Lugo wiki](https://github.com/The-EpaG/L
 ```
 
 - `name`: unique plugin name (also the installation directory name; no path separators).
-- `version`: plugin version; must match the Git tag used for installation (semver, e.g. `v0.0.2` or `0.0.2`).
+- `version`: plugin version; must match the Git tag used for installation (semver, e.g. `v1.0.0` or `1.0.0`).
 - `command` (optional): command name that runs the plugin; defaults to `name`.
 - `description` (optional): shown by `lugo list`.
 - `author` (optional): shown by `lugo lbp author` and available through `LugoManifest()`.
@@ -81,7 +81,7 @@ Host functions provided by Lugo:
 ## Lint and CI
 
 - `./scripts/lint.sh`: validates `manifest.json` and checks `main.lua` syntax and the `Commands` table (requires `python3` and a Lua interpreter; CI installs `lua5.1`).
-- GitHub Actions (`.github/workflows/ci.yml`): runs `scripts/lint.sh` on push to `main` and on pull requests to `main`.
+- GitHub Actions (`.github/workflows/ci.yml`): runs `scripts/lint.sh` on push to `main` and on pull requests to `main`. On push to `main`, after lint passes, the `tag` job reads `version` from `manifest.json`, creates the tag `v<version>` and pushes it; if the tag already exists the job fails (bump the manifest version before releasing).
 
 ## Versioning and usage
 
@@ -92,7 +92,7 @@ Releases are Git tags (semver). The tag version must match `version` in `manifes
 lugo install https://github.com/The-EpaG/Lugo-BasePlugin.git
 
 # Install a specific version
-lugo install https://github.com/The-EpaG/Lugo-BasePlugin.git --version 0.0.2
+lugo install https://github.com/The-EpaG/Lugo-BasePlugin.git --version 1.0.0
 
 # Create a new plugin from this template (demo permissions are not copied)
 lugo new my-plugin
