@@ -1,6 +1,6 @@
 {
     "version": "1.0.1",
-    "name": "Lugo-BasePlugin",
+    "name": "LuGo-BasePlugin",
     "command": "lbp",
     "description": "Example LuGo plugin demonstrating logs, commands, folder permissions, network and host APIs.",
     "author": "The-EpaG",
