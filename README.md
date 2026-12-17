@@ -1,8 +1,8 @@
 # Lugo-BasePlugin
 
-Lugo Base Plugin is a minimal, ready-to-use template for building Lua plugins compatible with the Lugo CLI. It also serves as a set of runnable examples for the host APIs and the permission model.
+LuGo Base Plugin is a minimal, ready-to-use template for building Lua plugins compatible with the LuGo CLI. It also serves as a set of runnable examples for the host APIs and the permission model.
 
-Full documentation is available in the [Lugo wiki](https://github.com/The-EpaG/Lugo/wiki).
+Full documentation is available in the [LuGo wiki](https://github.com/The-EpaG/LuGo/wiki).
 
 ## Manifest
 
@@ -10,10 +10,10 @@ Full documentation is available in the [Lugo wiki](https://github.com/The-EpaG/L
 
 ```json
 {
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "Lugo-BasePlugin",
     "command": "lbp",
-    "description": "Example Lugo plugin demonstrating logs, commands, folder permissions, network and host APIs.",
+    "description": "Example LuGo plugin demonstrating logs, commands, folder permissions, network and host APIs.",
     "author": "The-EpaG",
     "permissions": {
         "folders": [
@@ -26,7 +26,7 @@ Full documentation is available in the [Lugo wiki](https://github.com/The-EpaG/L
 ```
 
 - `name`: unique plugin name (also the installation directory name; no path separators).
-- `version`: plugin version; must match the Git tag used for installation (semver, e.g. `v1.0.0` or `1.0.0`).
+- `version`: plugin version; must match the Git tag used for installation (semver, e.g. `v1.0.1` or `1.0.1`).
 - `command` (optional): command name that runs the plugin; defaults to `name`.
 - `description` (optional): shown by `lugo list`.
 - `author` (optional): shown by `lugo lbp author` and available through `LugoManifest()`.
@@ -55,7 +55,7 @@ To try the `folder` example, create `~/.config/lugo-demo/demo.txt` with some tex
 
 ## Plugin API
 
-The plugin entry point is `main.lua` at the repository root. It must define a global `Commands` table mapping subcommand names to functions; Lugo calls the function matching the first argument directly:
+The plugin entry point is `main.lua` at the repository root. It must define a global `Commands` table mapping subcommand names to functions; LuGo calls the function matching the first argument directly:
 
 ```lua
 local function version(args)
@@ -69,13 +69,13 @@ Commands = {
 }
 ```
 
-`lugo lbp version extra` calls `Commands.version` with `args = {"extra"}` (arguments after the subcommand). The function returns a numeric exit code (`0` = success); `nil` is treated as `0`. If the subcommand is missing or not in `Commands`, Lugo exits with an error suggesting `lugo lbp help`; there is no default command.
+`lugo lbp version extra` calls `Commands.version` with `args = {"extra"}` (arguments after the subcommand). The function returns a numeric exit code (`0` = success); `nil` is treated as `0`. If the subcommand is missing or not in `Commands`, LuGo exits with an error suggesting `lugo lbp help`; there is no default command.
 
-Host functions provided by Lugo:
+Host functions provided by LuGo:
 
-- `LugoLog(level, message)`: writes a log line. `ERROR` goes to stderr, `INFO` and `DEBUG` to stdout; `DEBUG` is only printed when Lugo is invoked with `--debug`.
+- `LugoLog(level, message)`: writes a log line. `ERROR` goes to stderr, `INFO` and `DEBUG` to stdout; `DEBUG` is only printed when LuGo is invoked with `--debug`.
 - `LogLevels`: table with `DEBUG`, `INFO`, `ERROR`.
-- `LugoManifest()`: returns a copy of the plugin metadata read from the manifest (resolved by Lugo): `name`, `version`, `command`, `description`, `author`, and `folders` (array of `{ path = ..., mode = ... }`). Modifying the returned table does not change the manifest.
+- `LugoManifest()`: returns a copy of the plugin metadata read from the manifest (resolved by LuGo): `name`, `version`, `command`, `description`, `author`, and `folders` (array of `{ path = ..., mode = ... }`). Modifying the returned table does not change the manifest.
 - `LugoExec(command, argsTable)`: runs a command inside the sandbox and returns `exitCode, stdout, stderr`. Commands declared in the approved manifest run directly; other commands require user confirmation (`yes` / `no` / `always`). `os.execute`, `io.popen` and the `debug` library are not available.
 
 ## Lint and CI
@@ -92,7 +92,7 @@ Releases are Git tags (semver). The tag version must match `version` in `manifes
 lugo install https://github.com/The-EpaG/Lugo-BasePlugin.git
 
 # Install a specific version
-lugo install https://github.com/The-EpaG/Lugo-BasePlugin.git --version 1.0.0
+lugo install https://github.com/The-EpaG/Lugo-BasePlugin.git --version 1.0.1
 
 # Create a new plugin from this template (demo permissions are not copied)
 lugo new my-plugin
