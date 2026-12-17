@@ -1,7 +1,7 @@
--- Example plugin for Lugo.
+-- Example plugin for LuGo.
 -- Usage: lugo lbp <command> [args...]
 -- Each command is a function in the global Commands table.
--- Lugo passes the arguments after the subcommand as a 1-indexed table.
+-- LuGo passes the arguments after the subcommand as a 1-indexed table.
 
 local function manifestInfo()
     if LugoManifest then
@@ -80,7 +80,7 @@ local function exec()
 end
 
 local function exec_ask()
-    -- "uname" is not declared in the manifest, so Lugo asks the user at runtime.
+    -- "uname" is not declared in the manifest, so LuGo asks the user at runtime.
     local ok, code, out = pcall(LugoExec, "uname", { "-s" })
     if not ok then
         LugoLog(LogLevels.ERROR, "Comando non approvato: " .. tostring(code))
