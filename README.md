@@ -1,4 +1,4 @@
-# Lugo-BasePlugin
+# LuGo-BasePlugin
 
 LuGo Base Plugin is a minimal, ready-to-use template for building Lua plugins compatible with the LuGo CLI. It also serves as a set of runnable examples for the host APIs and the permission model.
 
@@ -11,7 +11,7 @@ Full documentation is available in the [LuGo wiki](https://github.com/The-EpaG/L
 ```json
 {
     "version": "1.0.1",
-    "name": "Lugo-BasePlugin",
+    "name": "LuGo-BasePlugin",
     "command": "lbp",
     "description": "Example LuGo plugin demonstrating logs, commands, folder permissions, network and host APIs.",
     "author": "The-EpaG",
@@ -89,10 +89,10 @@ Releases are Git tags (semver). The tag version must match `version` in `manifes
 
 ```sh
 # Install the latest stable tag (approve requested permissions)
-lugo install https://github.com/The-EpaG/Lugo-BasePlugin.git
+lugo install https://github.com/The-EpaG/LuGo-BasePlugin.git
 
 # Install a specific version
-lugo install https://github.com/The-EpaG/Lugo-BasePlugin.git --version 1.0.1
+lugo install https://github.com/The-EpaG/LuGo-BasePlugin.git --version 1.0.1
 
 # Create a new plugin from this template (demo permissions are not copied)
 lugo new my-plugin
@@ -105,5 +105,5 @@ lugo --debug lbp logs
 lugo install --local /path/to/my-plugin
 
 # Remove (with confirmation, or --yes / --keep-data)
-lugo remove Lugo-BasePlugin
+lugo remove LuGo-BasePlugin
 ```
